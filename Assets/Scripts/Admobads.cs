@@ -23,19 +23,22 @@ public class Admobads : MonoBehaviour
     //readonly string Rewardvideoagain = "ca-app-pub-3940256099942544/5224354917";
 
     int r, i;
-  // bool rewarding = false;
-     
+    // bool rewarding = false;
+
     private BannerView bannerView;
-    private InterstitialAd interstitialView;
-    private RewardBasedVideoAd rewardVideo;
-    private InterstitialAd interstitialView2;
-    private RewardBasedVideoAd rewardVideo2;
+    private InterstitialAd interstitialAd;
+    private RewardedAd rewardedAd;
 
     private void Awake()
     {
         PlayerPrefs.GetInt("ads", 0);
     }
 
+    public void NoAds()
+    {
+        r = 3;
+        PlayerPrefs.SetInt("ads", r);
+    }
 
     public void Start()
     {
@@ -43,418 +46,275 @@ public class Admobads : MonoBehaviour
 
         if (r != 3)
         {
-
-            // Initialize the Google Mobile Ads SDK.
+            //Initialize the Google Mobile Ads SDK
+            MobileAds.RaiseAdEventsOnUnityMainThread = true;
             MobileAds.Initialize(initStatus => { });
 
-            this.Requestbanner();
-
-            this.RequestInterstitial();
-            this.RequestInterstitial2();
-
-            this.rewardVideo = RewardBasedVideoAd.Instance;
-
-            // Called when an ad request has successfully loaded.
-            rewardVideo.OnAdLoaded += HandleRewardBasedVideoLoaded;
-            // Called when an ad request failed to load.
-            rewardVideo.OnAdFailedToLoad += HandleRewardBasedVideoFailedToLoad;
-            // Called when an ad is shown.
-            rewardVideo.OnAdOpening += HandleRewardBasedVideoOpened;
-            // Called when the ad starts to play.
-            rewardVideo.OnAdStarted += HandleRewardBasedVideoStarted;
-            // Called when the user should be rewarded for watching a video.
-            rewardVideo.OnAdRewarded += HandleRewardBasedVideoRewarded;
-            // Called when the ad is closed.
-            rewardVideo.OnAdClosed += HandleRewardBasedVideoClosed;
-            // Called when the ad click caused the user to leave the application.
-            rewardVideo.OnAdLeavingApplication += HandleRewardBasedVideoLeftApplication;
-
-            this.Requestrewardvideo();
-
-            this.rewardVideo2 = RewardBasedVideoAd.Instance;
-
-            // Called when an ad request has successfully loaded.
-            rewardVideo2.OnAdLoaded += HandleRewardBasedVideoLoaded2;
-            // Called when an ad request failed to load.
-            rewardVideo2.OnAdFailedToLoad += HandleRewardBasedVideoFailedToLoad2;
-            // Called when an ad is shown.
-            rewardVideo2.OnAdOpening += HandleRewardBasedVideoOpened2;
-            // Called when the ad starts to play.
-            rewardVideo2.OnAdStarted += HandleRewardBasedVideoStarted2;
-            // Called when the user should be rewarded for watching a video.
-            rewardVideo2.OnAdRewarded += HandleRewardBasedVideoRewarded2;
-            // Called when the ad is closed.
-            rewardVideo2.OnAdClosed += HandleRewardBasedVideoClosed2;
-            // Called when the ad click caused the user to leave the application.
-            rewardVideo2.OnAdLeavingApplication += HandleRewardBasedVideoLeftApplication2;
-
-            this.Requestrewardvideo2();
+            LoadBannerAd();
+            LoadInterstitialAd();
+            LoadRewardedAd();
 
         }
 
-        //Hidebanner();
+
     }
 
     //.......................................................... BANNER AD  ...............................................
 
+    #region Banner AD
 
-    void Requestbanner()
+    public void LoadBannerAd()
     {
-        string bannerid = Banner;
+        //create a banner
+        CreateBannerView();
 
-        //AdSize adSize = new AdSize(300, 250);
-        // Create a 320x50 banner at the top of the screen.
-        bannerView = new BannerView(bannerid, AdSize.Banner, AdPosition.Bottom);
-        // Called when an ad request has successfully loaded.
-        bannerView.OnAdLoaded += HandleOnAdLoaded;
-        // Called when an ad request failed to load.
-        bannerView.OnAdFailedToLoad += HandleOnAdFailedToLoad;
-        // Called when an ad is clicked.
-        bannerView.OnAdOpening += HandleOnAdOpened;
-        // Called when the user returned from the app after an ad click.
-        bannerView.OnAdClosed += HandleOnAdClosed;
-        // Called when the ad click caused the user to leave the application.
-        bannerView.OnAdLeavingApplication += HandleOnAdLeavingApplication;
+        //listen to banner events
+        ListenToBannerEvents();
 
-        // Create an empty ad request.
-        AdRequest request = new AdRequest.Builder().Build();
-
-        // Load the banner with the request.
-        bannerView.LoadAd(request);
-        bannerView.Show();
-    }
-
-    public void Hidebanner()
-    {
-        if (r != 3)
+        //load the banner
+        if (bannerView == null)
         {
-            bannerView.Hide();
-            // Debug.Log("banner ad is hiding now ");
-            //this.Requestbanner();
-
+            CreateBannerView();
         }
 
+        var adRequest = new AdRequest();
+        adRequest.Keywords.Add("unity-admob");
 
+        print("Loading banner Ad !!");
+        bannerView.LoadAd(adRequest);//show the banner on the screen
     }
-
-    public void Showbanner()
+    void CreateBannerView()
     {
 
-        if (r != 3)
+        if (bannerView != null)
         {
-            // Create an empty ad request.
-            AdRequest request = new AdRequest.Builder().Build();
-
-            // Load the banner with the request.
-            bannerView.LoadAd(request);
-            bannerView.Show();
-            Debug.Log("banner ad is showing now to the player in the win menu");
+            DestroyBannerAd();
         }
-
-
+        bannerView = new BannerView(Banner, AdSize.Banner, AdPosition.Bottom);
     }
-
-    public void HandleOnAdLoaded(object sender, EventArgs args)
+    void ListenToBannerEvents()
     {
-        MonoBehaviour.print("HandleAdLoaded event received");
+        bannerView.OnBannerAdLoaded += () =>
+        {
+            Debug.Log("Banner view loaded an ad with response : " + bannerView.GetResponseInfo());
+        };
+        // Raised when an ad fails to load into the banner view.
+        bannerView.OnBannerAdLoadFailed += (LoadAdError error) =>
+        {
+            Debug.LogError("Banner view failed to load an ad with error : " + error);
+        };
+        // Raised when the ad is estimated to have earned money.
+        bannerView.OnAdPaid += (AdValue adValue) =>
+        {
+            Debug.Log("Banner view paid {0} {1}." + adValue.Value + adValue.CurrencyCode);
+        };
+        // Raised when an impression is recorded for an ad.
+        bannerView.OnAdImpressionRecorded += () =>
+        {
+            Debug.Log("Banner view recorded an impression.");
+        };
+        // Raised when a click is recorded for an ad.
+        bannerView.OnAdClicked += () =>
+        {
+            Debug.Log("Banner view was clicked.");
+        };
+        // Raised when an ad opened full screen content.
+        bannerView.OnAdFullScreenContentOpened += () =>
+        {
+            Debug.Log("Banner view full screen content opened.");
+        };
+        // Raised when the ad closed full screen content.
+        bannerView.OnAdFullScreenContentClosed += () =>
+        {
+            Debug.Log("Banner view full screen content closed.");
+        };
     }
-
-    public void HandleOnAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
+    public void DestroyBannerAd()
     {
-        MonoBehaviour.print("HandleFailedToReceiveAd event received with message: " + args.Message);
-    }
 
-    public void HandleOnAdOpened(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleAdOpened event received");
+        if (bannerView != null)
+        {
+            print("Destroying banner Ad");
+            bannerView.Destroy();
+            bannerView = null;
+        }
     }
-
-    public void HandleOnAdClosed(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleAdClosed event received");
-    }
-
-    public void HandleOnAdLeavingApplication(object sender, EventArgs args)
-    {
-        bannerView.Destroy();
-        MonoBehaviour.print("HandleAdLeavingApplication event received");
-    }
+    #endregion
 
 
 
     //........................................INTERSTITIAL AD ...................................................//
 
 
-    void RequestInterstitial()
+    #region Interstitial
+
+    public void LoadInterstitialAd()
     {
-        string interstitialid = Interstitial;
 
-        this.interstitialView = new InterstitialAd(interstitialid);
+        if (interstitialAd != null)
+        {
+            interstitialAd.Destroy();
+            interstitialAd = null;
+        }
+        var adRequest = new AdRequest();
+        adRequest.Keywords.Add("unity-admob");
 
-        // Called when an ad request has successfully loaded.
-        this.interstitialView.OnAdLoaded += IntHandleOnAdLoaded;
-        // Called when an ad request failed to load.
-        this.interstitialView.OnAdFailedToLoad += IntHandleOnAdFailedToLoad;
-        // Called when an ad is shown.
-        this.interstitialView.OnAdOpening += IntHandleOnAdOpened;
-        // Called when the ad is closed.
-        this.interstitialView.OnAdClosed += IntHandleOnAdClosed;
-        // Called when the ad click caused the user to leave the application.
-        this.interstitialView.OnAdLeavingApplication += IntHandleOnAdLeavingApplication;
+        InterstitialAd.Load(Interstitial, adRequest, (InterstitialAd ad, LoadAdError error) =>
+        {
+            if (error != null || ad == null)
+            {
+                print("Interstitial ad failed to load" + error);
+                return;
+            }
 
+            print("Interstitial ad loaded !!" + ad.GetResponseInfo());
 
-        // Create an empty ad request.
-        AdRequest request = new AdRequest.Builder().Build();
-        // Load the interstitial with the request.
-        this.interstitialView.LoadAd(request);
+            interstitialAd = ad;
+            InterstitialEvent(interstitialAd);
+        });
+
     }
-    void RequestInterstitial2()
-    {
-        string interstitialid2 = Interstitialagain;
-
-        this.interstitialView2 = new InterstitialAd(interstitialid2);
-
-        // Called when an ad request has successfully loaded.
-        this.interstitialView2.OnAdLoaded += IntHandleOnAdLoaded2;
-        // Called when an ad request failed to load.
-        this.interstitialView2.OnAdFailedToLoad += IntHandleOnAdFailedToLoad2;
-        // Called when an ad is shown.
-        this.interstitialView2.OnAdOpening += IntHandleOnAdOpened2;
-        // Called when the ad is closed.
-        this.interstitialView2.OnAdClosed += IntHandleOnAdClosed2;
-        // Called when the ad click caused the user to leave the application.
-        this.interstitialView2.OnAdLeavingApplication += IntHandleOnAdLeavingApplication2;
-
-
-        // Create an empty ad request.
-        AdRequest request = new AdRequest.Builder().Build();
-        // Load the interstitial with the request.
-        this.interstitialView2.LoadAd(request);
-    }
-    public void GameOver()
+    public void ShowInterstitialAd()
     {
         if (r != 3)
         {
-            if (this.interstitialView2.IsLoaded())
+            if (interstitialAd != null && interstitialAd.CanShowAd())
             {
-                this.interstitialView2.Show();
-                //Debug.Log("original interstitial is showing now ");
+                interstitialAd.Show();
             }
             else
             {
-
-                this.interstitialView.Show();
+                print("Intersititial ad not ready!!");
             }
         }
+
     }
-    public void Nextad()
+
+    public void InterstitialEvent(InterstitialAd ad)
     {
-        if (r != 3)
+        // Raised when the ad is estimated to have earned money.
+        ad.OnAdPaid += (AdValue adValue) =>
         {
-            if (this.interstitialView2.IsLoaded())
-            {
-                this.interstitialView2.Show();
-            }
-            else
-            {
-            }
-        }
+            Debug.Log("Interstitial ad paid {0} {1}." +
+                adValue.Value +
+                adValue.CurrencyCode);
+        };
+        // Raised when an impression is recorded for an ad.
+        ad.OnAdImpressionRecorded += () =>
+        {
+            Debug.Log("Interstitial ad recorded an impression.");
+        };
+        // Raised when a click is recorded for an ad.
+        ad.OnAdClicked += () =>
+        {
+            Debug.Log("Interstitial ad was clicked.");
+        };
+        // Raised when an ad opened full screen content.
+        ad.OnAdFullScreenContentOpened += () =>
+        {
+            Debug.Log("Interstitial ad full screen content opened.");
+        };
+        // Raised when the ad closed full screen content.
+        ad.OnAdFullScreenContentClosed += () =>
+        {
+            Debug.Log("Interstitial ad full screen content closed.");
+        };
+        // Raised when the ad failed to open full screen content.
+        ad.OnAdFullScreenContentFailed += (AdError error) =>
+        {
+            Debug.LogError("Interstitial ad failed to open full screen content " +
+                           "with error : " + error);
+        };
     }
 
-    public void IntHandleOnAdLoaded(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdLoaded event received");
-    }
-
-    public void IntHandleOnAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleFailedToReceiveAd event received with message: " + args.Message);
-    }
-
-    public void IntHandleOnAdOpened(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdOpened event received");
-    }
-
-    public void IntHandleOnAdClosed(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdClosed event received");
-       // FindObjectOfType<CheckMovie>().Panels();
-        //FindObjectOfType<CheckMovie>().Hintsbuy(2);
-        this.RequestInterstitial();
-    }
-
-    public void IntHandleOnAdLeavingApplication(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdLeavingApplication event received");
-        interstitialView.Destroy();
-    }
-
-    public void IntHandleOnAdLoaded2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdLoaded event received");
-    }
-
-    public void IntHandleOnAdFailedToLoad2(object sender, AdFailedToLoadEventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleFailedToReceiveAd event received with message: " + args.Message);
-    }
-
-    public void IntHandleOnAdOpened2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdOpened event received");
-    }
-
-    public void IntHandleOnAdClosed2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdClosed event received");
-        //FindObjectOfType<CheckMovie>().Panels();
-       // FindObjectOfType<CheckMovie>().Hintsbuy(2);
-
-        this.RequestInterstitial2();
-    }
-
-    public void IntHandleOnAdLeavingApplication2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("interstitial HandleAdLeavingApplication event received");
-        interstitialView2.Destroy();
-    }
-
+    #endregion
 
 
     //...................................................REWARD VIDEO AD 1 ............................................//
 
-   
+    #region Rewarded AD
 
-    void Requestrewardvideo()
+    public void LoadRewardedAd()
     {
-        string rewardId = Rewardvideo;
 
-        // Create an empty ad request.
-        AdRequest request = new AdRequest.Builder().Build();
-        // Load the rewarded video ad with the request.
-        this.rewardVideo.LoadAd(request, rewardId);
+        if (rewardedAd != null)
+        {
+            rewardedAd.Destroy();
+            rewardedAd = null;
+        }
+        var adRequest = new AdRequest();
+        adRequest.Keywords.Add("unity-admob");
 
+        RewardedAd.Load(Rewardvideo, adRequest, (RewardedAd ad, LoadAdError error) =>
+        {
+            if (error != null || ad == null)
+            {
+                print("Rewarded failed to load" + error);
+                return;
+            }
+
+            print("Rewarded ad loaded !!");
+            rewardedAd = ad;
+            RewardedAdEvents(rewardedAd);
+        });
     }
-    public void UserOptToWatchAd()
+    public void ShowRewardedAd()
     {
         if (r != 3)
         {
-          
-                if (rewardVideo.IsLoaded())
+            if (rewardedAd != null && rewardedAd.CanShowAd())
+            {
+                rewardedAd.Show((Reward reward) =>
                 {
-                    i = 1;
-                    rewardVideo.Show();
-                    Debug.Log("reward video showing now");
-                }
-                else if (rewardVideo2.IsLoaded() && !rewardVideo.IsLoaded())
-                {
-                    i = 2;
-                    rewardVideo2.Show();
-                    Debug.Log("reward video 2 showing now");
-                }
-            
-           
+                    print("Give reward to player !!");
+                });
+            }
+            else
+            {
+                print("Rewarded ad not ready");
+            }
         }
-    }
-    
 
-    public void HandleRewardBasedVideoLoaded(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoLoaded event received");
-    }
-
-    public void HandleRewardBasedVideoFailedToLoad(object sender, AdFailedToLoadEventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoFailedToLoad event received with message: " + args.Message);
-    }
-
-    public void HandleRewardBasedVideoOpened(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoOpened event received");
-    }
-
-    public void HandleRewardBasedVideoStarted(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoStarted event received");
-    }
-
-    public void HandleRewardBasedVideoClosed(object sender, EventArgs args)
-    {
-       // rewarding = false;
-        this.Requestrewardvideo();
-        MonoBehaviour.print("HandleRewardBasedVideoClosed event received");
 
     }
 
-    public void HandleRewardBasedVideoRewarded(object sender, Reward args)
+    public void RewardedAdEvents(RewardedAd ad)
     {
-        if (i==1)
+        // Raised when the ad is estimated to have earned money.
+        ad.OnAdPaid += (AdValue adValue) =>
         {
+            Debug.Log("Rewarded ad paid {0} {1}." + adValue.Value + adValue.CurrencyCode);
             FindObjectOfType<CheckMovie>().Hintsbuy(2);
-            i = 0;
-        }
-    }
-
-
-    //...................................................REWARD VIDEO AD 2 ............................................//
-
-
-    public void HandleRewardBasedVideoLeftApplication(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoLeftApplication event received");
-    }
-
-    void Requestrewardvideo2()
-    {
-        string rewardId2 = Rewardvideoagain;
-
-        // Create an empty ad request.
-        AdRequest request = new AdRequest.Builder().Build();
-        // Load the rewarded video ad with the request.
-        this.rewardVideo2.LoadAd(request, rewardId2);
-    }
-
-
-    public void HandleRewardBasedVideoLoaded2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoLoaded event received");
-    }
-
-    public void HandleRewardBasedVideoFailedToLoad2(object sender, AdFailedToLoadEventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoFailedToLoad event received with message: " + args.Message);
-    }
-
-    public void HandleRewardBasedVideoOpened2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoOpened event received");
-    }
-
-    public void HandleRewardBasedVideoStarted2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoStarted event received");
-    }
-
-    public void HandleRewardBasedVideoClosed2(object sender, EventArgs args)
-    {
-       // rewarding = false;
-        this.Requestrewardvideo2();
-        MonoBehaviour.print("HandleRewardBasedVideoClosed event received");
-    }
-
-    public void HandleRewardBasedVideoRewarded2(object sender, Reward args)
-    {
-        if (i==2)
+        };
+        // Raised when an impression is recorded for an ad.
+        ad.OnAdImpressionRecorded += () =>
         {
-            FindObjectOfType<CheckMovie>().Hintsbuy(2);
-            i = 0;
-        }
+            Debug.Log("Rewarded ad recorded an impression.");
+        };
+        // Raised when a click is recorded for an ad.
+        ad.OnAdClicked += () =>
+        {
+            Debug.Log("Rewarded ad was clicked.");
+        };
+        // Raised when an ad opened full screen content.
+        ad.OnAdFullScreenContentOpened += () =>
+        {
+            Debug.Log("Rewarded ad full screen content opened.");
+        };
+        // Raised when the ad closed full screen content.
+        ad.OnAdFullScreenContentClosed += () =>
+        {
+            Debug.Log("Rewarded ad full screen content closed.");
+        };
+        // Raised when the ad failed to open full screen content.
+        ad.OnAdFullScreenContentFailed += (AdError error) =>
+        {
+            Debug.LogError("Rewarded ad failed to open full screen content " +
+                           "with error : " + error);
+        };
     }
 
-    public void HandleRewardBasedVideoLeftApplication2(object sender, EventArgs args)
-    {
-        MonoBehaviour.print("HandleRewardBasedVideoLeftApplication event received");
-    }
+    #endregion
+
 
 }
