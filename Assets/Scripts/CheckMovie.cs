@@ -25,8 +25,6 @@ public class CheckMovie : MonoBehaviour
     public TextAsset clist;
 
 
-
-
     private void Awake()
     {
         wrongp.SetActive(false);
@@ -281,7 +279,7 @@ public class CheckMovie : MonoBehaviour
     }
     public void Website()
     {
-        Application.OpenURL("https://www.alphasmart.online");
+        Application.OpenURL("https://linktr.ee/Alpha_Apps_and_Games");
     }
     public void Exitapp()
     {
