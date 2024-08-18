@@ -196,7 +196,7 @@ public class CheckMovie : MonoBehaviour
                 al -= 1;
             }
 
-            FindObjectOfType<Backbtns>().Bchange(2);
+            FindAnyObjectByType<Backbtns>().Bchange(2);
             bwin.SetActive(true);
             clue.Play("clue1");
             h -= 1;
@@ -207,8 +207,8 @@ public class CheckMovie : MonoBehaviour
         else if (h <= 0)
         {
             shop.Play("shop1");
-            FindObjectOfType<Purchaser>().Showprice();
-            FindObjectOfType<Backbtns>().Achange(1);
+            FindAnyObjectByType<Purchaser>().Showprice();
+            FindAnyObjectByType<Backbtns>().Achange(1);
         }
       
 
@@ -251,12 +251,9 @@ public class CheckMovie : MonoBehaviour
 
     public void More()
     {
-        Application.OpenURL("https://play.google.com/store/apps/developer?id=Alpha+Apps+%26+Games");
+        Application.OpenURL("https://play.google.com/store/apps/dev?id=8008961841447834345");
     }
-    public void Aboutus()
-    {
-        Application.OpenURL("https://www.alphasmart.online");
-    }
+   
     public void Rateus()
     {
         Application.OpenURL("https://play.google.com/store/apps/details?id=com.englishsong.fourpics");

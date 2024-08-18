@@ -267,14 +267,14 @@ public class Purchaser : MonoBehaviour, IStoreListener
             Debug.Log(string.Format("ProcessPurchase: PASS. Product: '{0}'", args.purchasedProduct.definition.id));
             // The consumable item has been successfully purchased, add 100 coins to the player's in-game score.
             //ScoreManager.score += 100;
-            FindObjectOfType<CheckMovie>().Boughtcoins(1);
+            FindAnyObjectByType<CheckMovie>().Boughtcoins(1);
         }
         else if (String.Equals(args.purchasedProduct.definition.id, product2, StringComparison.Ordinal))
         {
             Debug.Log(string.Format("ProcessPurchase: PASS. Product: '{0}'", args.purchasedProduct.definition.id));
             // The consumable item has been successfully purchased, add 100 coins to the player's in-game score.
             //ScoreManager.score += 100;
-            FindObjectOfType<CheckMovie>().Hintsbuy(1);
+            FindAnyObjectByType<CheckMovie>().Hintsbuy(1);
         }
         // Or ... a non-consumable product has been purchased by this user.
         else if (String.Equals(args.purchasedProduct.definition.id, product3, StringComparison.Ordinal))

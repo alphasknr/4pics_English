@@ -7061,7 +7061,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1 Hint for 500 coins
+  m_text: 1 Hint for 1000 coins
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 2d360afecbb082e419fab400aeac4a90, type: 2}
@@ -7088,7 +7088,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 27.85
+  m_fontSize: 26.2
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -8077,7 +8077,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 59.4
+  m_fontSize: 44.7
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -10868,7 +10868,6 @@ GameObject:
   - component: {fileID: 1214580769}
   - component: {fileID: 1214580772}
   - component: {fileID: 1214580771}
-  - component: {fileID: 1214580770}
   m_Layer: 5
   m_Name: level
   m_TagString: Untagged
@@ -10896,50 +10895,6 @@ RectTransform:
   m_AnchoredPosition: {x: -105.9, y: 154.74951}
   m_SizeDelta: {x: 142.98083, y: 28.040028}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1214580770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1214580768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 0.9607844, g: 0.9607844, b: 0.9607844, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1214580771}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &1214580771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11697,7 +11652,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00016784668, y: -166.00183}
+  m_AnchoredPosition: {x: -0.00016784668, y: 15.604126}
   m_SizeDelta: {x: 469.66293, y: 849.9359}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1327019890
@@ -18203,8 +18158,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -19.95, y: -4}
-  m_SizeDelta: {x: 355.54193, y: 120.5668}
+  m_AnchoredPosition: {x: -19.95, y: -6.3843}
+  m_SizeDelta: {x: 355.5419, y: 104.1383}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1512610609
 MonoBehaviour:
@@ -18394,7 +18349,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 343671006}
   m_HandleRect: {fileID: 343671005}
   m_Direction: 2
-  m_Value: 1.0000002
+  m_Value: 0.45300022
   m_Size: 0.6093781
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -26922,8 +26877,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 1
       - m_Target: {fileID: 555930511}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: UserOptToWatchAd
+        m_TargetAssemblyTypeName: Admobads, Assembly-CSharp
+        m_MethodName: ShowRewardedAd
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

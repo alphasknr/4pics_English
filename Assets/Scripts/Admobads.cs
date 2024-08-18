@@ -266,6 +266,7 @@ public class Admobads : MonoBehaviour
             {
                 rewardedAd.Show((Reward reward) =>
                 {
+                    FindAnyObjectByType<CheckMovie>().Hintsbuy(2);
                     print("Give reward to player !!");
                 });
             }
@@ -273,6 +274,9 @@ public class Admobads : MonoBehaviour
             {
                 print("Rewarded ad not ready");
             }
+        }
+        else{
+            print("Ad free");
         }
 
 
@@ -284,7 +288,7 @@ public class Admobads : MonoBehaviour
         ad.OnAdPaid += (AdValue adValue) =>
         {
             Debug.Log("Rewarded ad paid {0} {1}." + adValue.Value + adValue.CurrencyCode);
-            FindObjectOfType<CheckMovie>().Hintsbuy(2);
+            FindAnyObjectByType<CheckMovie>().Hintsbuy(2);
         };
         // Raised when an impression is recorded for an ad.
         ad.OnAdImpressionRecorded += () =>
