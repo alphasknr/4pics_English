@@ -3,12 +3,11 @@ guid: fb1735cb5a6fdaa40978c8f3a7243923
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
-  fontSize: 16
+  fontSize: 150
   forceTextureCase: -1
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontName: Currency
   fontNames:
   - Currency
   fallbackFontReferences: []

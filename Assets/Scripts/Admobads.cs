@@ -11,8 +11,6 @@ public class Admobads : MonoBehaviour
     readonly string Banner = "ca-app-pub-5723481384418532/2629454038";
     readonly string Interstitial = "ca-app-pub-5723481384418532/9550085601";
     readonly string Rewardvideo = "ca-app-pub-5723481384418532/6540778882";
-    readonly string Interstitialagain = "ca-app-pub-5723481384418532/1208411715";
-    readonly string Rewardvideoagain = "ca-app-pub-5723481384418532/5563763150";
 
     //Test Ad units//
 
@@ -28,6 +26,8 @@ public class Admobads : MonoBehaviour
     private BannerView bannerView;
     private InterstitialAd interstitialAd;
     private RewardedAd rewardedAd;
+
+    public GameObject shopAds, noAdsWarn;
 
     private void Awake()
     {
@@ -46,6 +46,8 @@ public class Admobads : MonoBehaviour
 
         if (r != 3)
         {
+            shopAds.SetActive(true);
+
             //Initialize the Google Mobile Ads SDK
             MobileAds.RaiseAdEventsOnUnityMainThread = true;
             MobileAds.Initialize(initStatus => { });
@@ -54,6 +56,9 @@ public class Admobads : MonoBehaviour
             LoadInterstitialAd();
             LoadRewardedAd();
 
+        }
+        else{
+            shopAds.SetActive(false);
         }
 
 
@@ -268,11 +273,13 @@ public class Admobads : MonoBehaviour
                 {
                     FindAnyObjectByType<CheckMovie>().Hintsbuy(2);
                     print("Give reward to player !!");
+                    LoadRewardedAd();
                 });
             }
             else
             {
                 print("Rewarded ad not ready");
+                noAdsWarn.SetActive(true);
             }
         }
         else{
